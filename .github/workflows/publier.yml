@@ -1,0 +1,53 @@
+name: Publier sur ateliertori.com
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - LICENSE
+      - THIRD-PARTY-NOTICES.md
+  workflow_dispatch:
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    env:
+      SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+    steps:
+      - name: Vérifier la clé d'accès au dépôt du site
+        id: cle
+        run: |
+          if [ -z "$SITE_TOKEN" ]; then
+            echo "::warning::Secret SITE_TOKEN absent : rien n'est publié sur le site (voir README, section Publication)."
+            echo "ok=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cle.outputs.ok == 'oui'
+
+      - name: Récupérer le dépôt du site
+        if: steps.cle.outputs.ok == 'oui'
+        uses: actions/checkout@v4
+        with:
+          repository: AtelierTori/ateliertori-site
+          token: ${{ secrets.SITE_TOKEN }}
+          path: site
+
+      - name: Copier Noko dans le site
+        if: steps.cle.outputs.ok == 'oui'
+        run: |
+          mkdir -p site/tool/noko
+          cp index.html LICENSE THIRD-PARTY-NOTICES.md site/tool/noko/
+          cd site
+          git config user.name "noko-bot"
+          git config user.email "noreply@github.com"
+          git add tool/noko
+          if git diff --cached --quiet; then
+            echo "Aucun changement à publier."
+          else
+            git commit -m "Noko : mise à jour depuis le dépôt noko (${GITHUB_SHA::7})"
+            git push
+          fi
