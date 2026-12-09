@@ -2,7 +2,7 @@
 
 **Du modèle 3D à la fiche de débit : un outil gratuit de calepinage et de débit pour la menuiserie et l'agencement, qui tourne dans le navigateur.**
 
-Noko lit un modèle 3D (SolidCraft, FBX, SketchUp), en tire la liste des pièces avec leurs matières, leur sens de fil et leurs chants, calcule le calepinage sur vos panneaux en stock et produit une fiche de débit prête à imprimer. Tout se passe dans une seule page web : aucun compte, aucune installation, et le calcul se fait dans votre navigateur.
+Noko lit un modèle 3D (SolidCraft, FBX, SketchUp) et en tire la liste des pièces, avec leurs dimensions et leurs matières. Le **sens du fil** et les **chants** se règlent ensuite directement dans Noko, pièce par pièce ou sur le modèle 3D. Noko calcule enfin le calepinage sur vos panneaux en stock et produit une fiche de débit prête à imprimer. Tout se passe dans une seule page web : aucun compte, aucune installation, et le calcul se fait dans votre navigateur.
 
 [Site](https://www.ateliertori.com/tool/noko) · [Essayer Noko dans le navigateur](https://www.ateliertori.com/tool/noko) · [Guide d'utilisation](docs/noko.md) · [User guide (EN)](docs/noko.en.md) · [Atelier Tori](https://www.ateliertori.com)
 
