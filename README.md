@@ -21,7 +21,23 @@ Noko lit un modèle 3D ([SolidCraft](https://github.com/tangency-labs/solidcraft
 
 ## Ce que fait Noko
 
-### 1. Un viewer 3D pour contrôler le modèle
+### 1. Importer son modèle
+
+Noko importe :
+- une scène **SolidCraft** (`.sc`) ;
+- un modèle **SketchUp** (`.skp`) ;
+- un export **FBX** (`.fbx`) venant de n'importe quel autre logiciel de 3D.
+
+> [!IMPORTANT]
+> Pour profiter pleinement de Noko, la modélisation doit être réalisée **dans les règles de l'art de la menuiserie**, quel que soit le logiciel. Noko lit ce qui est dans le fichier : plus la 3D est propre, moins il y a de réglages à faire.
+
+- **Pièce par pièce** : chaque pièce est un objet à part, avec sa vraie **épaisseur de panneau**.
+- **Sous-ensembles** : dans SolidCraft, **grouper les objets** crée des sous-ensembles (caisson, porte, plateau…) que Noko reprend.
+- **Matériaux cohérents partout** : chaque pièce a un matériau, avec un nom clair pour les **panneaux** (« MDF », « CP plaqué chêne »…) comme pour les **massifs** (« Chêne », « Frêne »…). Noko s'en sert pour lister les matériaux et compter les panneaux.
+
+Si la 3D est bien préparée en amont, tout devrait bien se passer dans Noko. Le sens du fil et les chants, eux, se règlent ensuite dans Noko.
+
+### 2. Un viewer 3D pour contrôler le modèle
 
 Le modèle importé s'affiche en 3D, coloré par sous-ensemble ou par matière, avec le sens du fil dessiné sur chaque pièce.
 
@@ -33,7 +49,7 @@ Le modèle importé s'affiche en 3D, coloré par sous-ensemble ou par matière, 
 
 ![Rotation, survol et isolation d'une pièce dans le viewer 3D](docs/media/01-viewer-3d.gif)
 
-### 2. Un éditeur de chants directement dans le viewer 3D
+### 3. Un éditeur de chants directement dans le viewer 3D
 
 Plus besoin de cocher des cases dans un tableau en essayant de se souvenir quelle tranche est la « gauche » de quelle pièce : on pose les chants sur le modèle.
 
@@ -44,7 +60,7 @@ Plus besoin de cocher des cases dans un tableau en essayant de se souvenir quell
 
 ![Pose et retrait de chants sur les tranches d'une pièce isolée](docs/media/02-editeur-chants.gif)
 
-### 3. Les panneaux cintrés, dépliés automatiquement
+### 4. Les panneaux cintrés, dépliés automatiquement
 
 Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, puis se cintre : c'est son **développé** qui compte. Noko reconnaît ces pièces à l'import, les déplie et calcule les dimensions de coupe.
 
@@ -53,7 +69,7 @@ Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, p
 
 ![Panneaux cintrés dans le viewer, puis leurs dimensions dépliées dans la fiche de débit et le calepinage](docs/media/03-panneaux-cintres.gif)
 
-### 4. Calepinage
+### 5. Calepinage
 
 **Qu'est-ce que le calepinage ?** C'est le plan de découpe : répartir toutes les pièces du projet sur les panneaux en perdant le moins de matière possible, pour savoir combien de panneaux acheter.
 
@@ -83,7 +99,7 @@ Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, p
 - Le **bois massif** se règle de la même façon : nom de la matière, épaisseur du plot à utiliser et prix HT au m³.
 - Dès qu'un chant est posé, un bloc **Chants** apparaît : on y modifie aussi le nom, l'épaisseur et le prix au mètre linéaire.
 
-### 5. La fiche de débit en PDF
+### 6. La fiche de débit en PDF
 
 Un clic sur **Exporter**, puis **PDF** : le document est généré sans passer par un serveur.
 

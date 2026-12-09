@@ -22,7 +22,23 @@ Noko reads a 3D model ([SolidCraft](https://github.com/tangency-labs/solidcraft)
 
 ## What Noko does
 
-### 1. A 3D viewer to check the model
+### 1. Importing your model
+
+Noko imports:
+- a **SolidCraft** scene (`.sc`);
+- a **SketchUp** model (`.skp`);
+- an **FBX** export (`.fbx`) from any other 3D software.
+
+> [!IMPORTANT]
+> To get the most out of Noko, the model must be built **following woodworking best practices**, whatever the software. Noko reads what is in the file: the cleaner the 3D, the less you have to adjust.
+
+- **Part by part**: every part is a separate object, with its real **panel thickness**.
+- **Subassemblies**: in SolidCraft, **grouping objects** creates subassemblies (cabinet, door, top…) that Noko picks up.
+- **Consistent materials everywhere**: every part has a material, with a clear name for **panels** ("MDF", "oak veneered plywood"…) as well as for **solid wood** ("Oak", "Ash"…). Noko uses them to list the materials and count the panels.
+
+If the 3D is properly prepared beforehand, everything should go smoothly in Noko. The grain direction and the edge banding are then set in Noko.
+
+### 2. A 3D viewer to check the model
 
 The imported model is shown in 3D, colored by subassembly or by material, with the grain direction drawn on every part.
 
@@ -34,7 +50,7 @@ The imported model is shown in 3D, colored by subassembly or by material, with t
 
 ![Rotating, hovering and isolating a part in the 3D viewer](docs/media/01-viewer-3d-en.gif)
 
-### 2. An edge banding editor right in the 3D viewer
+### 3. An edge banding editor right in the 3D viewer
 
 No more ticking boxes in a table while trying to remember which edge is the "left" one of which part: you place the edge banding directly on the model.
 
@@ -45,7 +61,7 @@ No more ticking boxes in a table while trying to remember which edge is the "lef
 
 ![Adding and removing edge banding on the edges of an isolated part](docs/media/02-edge-banding-editor-en.gif)
 
-### 3. Bent panels, unfolded automatically
+### 4. Bent panels, unfolded automatically
 
 A bent panel (bent plywood, for example) is cut flat, then bent: it is its **unfolded size** that matters. Noko recognizes these parts on import, unfolds them and computes the cutting dimensions.
 
@@ -54,7 +70,7 @@ A bent panel (bent plywood, for example) is cut flat, then bent: it is its **unf
 
 ![Bent panels in the viewer, then their unfolded dimensions in the cutting list and the nesting](docs/media/03-bent-panels-en.gif)
 
-### 4. Nesting
+### 5. Nesting
 
 **What is nesting?** It is the cutting plan: spreading all the parts of the project over the panels while wasting as little material as possible, so you know how many panels to buy.
 
@@ -84,7 +100,7 @@ A bent panel (bent plywood, for example) is cut flat, then bent: it is its **unf
 - **Solid wood** is set up the same way: material name, thickness of the stock to use and price per m³ excluding tax.
 - As soon as an edge banding is placed, an **Edge banding** block appears: there you can also edit the name, the thickness and the price per linear meter.
 
-### 5. The cutting list as a PDF
+### 6. The cutting list as a PDF
 
 Click **Export**, then **PDF**: the document is generated without going through a server.
 
