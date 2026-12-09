@@ -7,7 +7,8 @@
   <a href="docs/noko.md">Guide d'utilisation</a> ·
   <a href="docs/noko.en.md">User guide (EN)</a> ·
   <a href="https://github.com/AtelierTori/noko/issues">Issues</a> ·
-  <a href="https://www.ateliertori.com">Atelier Tori</a>
+  <a href="https://www.ateliertori.com">Atelier Tori</a> ·
+  <a href="README.en.md">English version</a>
 </p>
 
 [![Noko en action : ouverture d'un fichier, rotation dans le viewer 3D, puis défilement jusqu'au calepinage](docs/media/00-interface.gif)](docs/media/00-interface.mp4)
