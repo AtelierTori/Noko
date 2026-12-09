@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/media/banniere.png" alt="Noko bêta : logo en forme de bille de bois suivi du nom Noko et de la mention bêta" width="460">
-</p>
+![Noko bêta : fiches de débit et calepinage](docs/media/banderole.png)
 
 <p align="center"><strong>Outil gratuit et open source de calepinage et de débit pour la menuiserie, l'ébénisterie et l'agencement.</strong></p>
 
@@ -12,11 +10,11 @@
   <a href="https://www.ateliertori.com">Atelier Tori</a>
 </p>
 
-[![Noko en action : ouverture d'un fichier, rotation dans le viewer 3D, défilement jusqu'au calepinage, puis export](docs/media/00-interface.gif)](docs/media/00-interface.mp4)
+[![Noko en action : ouverture d'un fichier, rotation dans le viewer 3D, puis défilement jusqu'au calepinage](docs/media/00-interface.gif)](docs/media/00-interface.mp4)
 
-*De l'ouverture du fichier à l'export, en moins de dix secondes. [Vidéo (MP4)](docs/media/00-interface.mp4).*
+*De l'ouverture du fichier au calepinage, en quelques secondes. [Vidéo (MP4)](docs/media/00-interface.mp4).*
 
-Noko lit un modèle 3D (SolidCraft, FBX, SketchUp) et en tire la liste des pièces, avec leurs dimensions et leurs matières. Le **sens du fil** et les **chants** se règlent ensuite directement dans Noko, pièce par pièce ou sur le modèle 3D. Noko calcule enfin le calepinage sur vos panneaux et produit une fiche de débit prête à imprimer.
+Noko lit un modèle 3D ([SolidCraft](https://github.com/tangency-labs/solidcraft), FBX, SketchUp) et en tire la liste des pièces, avec leurs dimensions et leurs matières. Le **sens du fil** et les **chants** se règlent ensuite directement dans Noko, pièce par pièce ou sur le modèle 3D. Noko calcule enfin le calepinage sur vos panneaux et produit une fiche de débit prête à imprimer.
 
 ---
 
@@ -26,11 +24,11 @@ Noko lit un modèle 3D (SolidCraft, FBX, SketchUp) et en tire la liste des pièc
 
 Le modèle importé s'affiche en 3D, coloré par sous-ensemble ou par matière, avec le sens du fil dessiné sur chaque pièce.
 
-- <img src="docs/img/icones/clic-gauche.svg" width="22" height="22" alt="" align="center"> **Tourner** : clic gauche et glisser. <img src="docs/img/icones/clic-droit.svg" width="22" height="22" alt="" align="center"> **Déplacer** : clic droit et glisser. <img src="docs/img/icones/molette.svg" width="22" height="22" alt="" align="center"> **Zoom** : molette. <img src="docs/img/icones/double-clic.svg" width="26" height="26" alt="" align="center"> **Recentrer** : double clic.
+- <img src="docs/img/icones/clic-gauche.svg" width="22" height="22" alt="" align="absmiddle"> **Tourner** : clic gauche et glisser. <img src="docs/img/icones/clic-droit.svg" width="22" height="22" alt="" align="absmiddle"> **Déplacer** : clic droit et glisser. <img src="docs/img/icones/molette.svg" width="22" height="22" alt="" align="absmiddle"> **Zoom** : molette. <img src="docs/img/icones/double-clic.svg" width="26" height="26" alt="" align="absmiddle"> **Recentrer** : double clic.
 - **Survol d'une pièce** : son repère, son sous-ensemble, ses dimensions (longueur × largeur × épaisseur) et sa matière s'affichent en haut à droite.
-- <img src="docs/img/icones/double-clic-droit.svg" width="26" height="26" alt="" align="center"> **Double clic droit** sur une pièce : elle est isolée et les autres deviennent transparentes. Un double clic droit dans le vide réaffiche tout.
-- <img src="docs/img/icones/sous-ensembles.svg" width="22" height="22" alt="" align="center"> / <img src="docs/img/icones/matieres.svg" width="22" height="22" alt="" align="center"> Le bouton **Sous-ensemble / Matière** choisit si les pièces sont colorées par sous-ensemble ou par matière.
-- <img src="docs/img/icones/legende.svg" width="22" height="22" alt="" align="center"> Le bouton **Légende** affiche la liste des sous-ensembles et des matières de la scène.
+- <img src="docs/img/icones/double-clic-droit.svg" width="26" height="26" alt="" align="absmiddle"> **Double clic droit** sur une pièce : elle est isolée et les autres deviennent transparentes. Un double clic droit dans le vide réaffiche tout.
+- <img src="docs/img/icones/sous-ensembles.svg" width="22" height="22" alt="" align="absmiddle"> / <img src="docs/img/icones/massif.svg" width="22" height="22" alt="" align="absmiddle"> Le bouton **Sous-ensemble / Matière** choisit si les pièces sont colorées par sous-ensemble ou par matière.
+- <img src="docs/img/icones/legende.svg" width="22" height="22" alt="" align="absmiddle"> Le bouton **Légende** affiche la liste des sous-ensembles et des matières de la scène.
 
 ![Rotation, survol et isolation d'une pièce dans le viewer 3D](docs/media/01-viewer-3d.gif)
 
@@ -38,8 +36,8 @@ Le modèle importé s'affiche en 3D, coloré par sous-ensemble ou par matière, 
 
 Plus besoin de cocher des cases dans un tableau en essayant de se souvenir quelle tranche est la « gauche » de quelle pièce : on pose les chants sur le modèle.
 
-- Le bouton **Éditeur de chants** <img src="docs/img/icones/edition-chants.svg" width="22" height="22" alt="" align="center"> active le mode édition.
-- Si c'est nécessaire, on **isole une pièce** (<img src="docs/img/icones/double-clic-droit.svg" width="26" height="26" alt="" align="center"> double clic droit) et on la rapproche à la molette <img src="docs/img/icones/molette.svg" width="22" height="22" alt="" align="center">.
+- Le bouton **Éditeur de chants** <img src="docs/img/icones/edition-chants.svg" width="22" height="22" alt="" align="absmiddle"> active le mode édition.
+- Si c'est nécessaire, on **isole une pièce** (<img src="docs/img/icones/double-clic-droit.svg" width="26" height="26" alt="" align="absmiddle"> double clic droit) et on la rapproche à la molette <img src="docs/img/icones/molette.svg" width="22" height="22" alt="" align="absmiddle">.
 - On **clique sur une tranche** pour poser un chant. Un nouveau clic le retire.
 - Les chants posés sont repris dans la fiche de débit, dans le calepinage et dans le PDF.
 
@@ -67,20 +65,20 @@ Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, p
 
 **Régler les paramètres**
 
-<img src="docs/img/icones/panneau.svg" width="22" height="22" alt="" align="center"> *Panneaux*
-- <img src="docs/img/icones/lame.svg" width="22" height="22" alt="" align="center"> **Épaisseur de lame** : l'épaisseur du trait de scie, retirée entre deux pièces.
-- <img src="docs/img/icones/rive.svg" width="22" height="22" alt="" align="center"> **Rive** : le bord de chaque panneau laissé inutilisé.
-- <img src="docs/img/icones/surcote.svg" width="22" height="22" alt="" align="center"> **Surcote** : une majoration ajoutée à la longueur et à la largeur finies de chaque pièce.
-- <img src="docs/img/icones/guillotine.svg" width="22" height="22" alt="" align="center"> **Découpe** : *Guillotine* (coupe longueur prioritaire : on coupe dans la longueur du panneau, puis dans sa largeur) ou *Libre* (coupes dans l'ordre qui économise le plus de matière).
-- <img src="docs/img/icones/edition-chants.svg" width="22" height="22" alt="" align="center"> **Chants déduits** : retranche l'épaisseur des chants posés des dimensions de débit.
+<img src="docs/img/icones/panneau.svg" width="22" height="22" alt="" align="absmiddle"> *Panneaux*
+- <img src="docs/img/icones/lame.svg" width="22" height="22" alt="" align="absmiddle"> **Épaisseur de lame** : l'épaisseur du trait de scie, retirée entre deux pièces.
+- <img src="docs/img/icones/rive.svg" width="22" height="22" alt="" align="absmiddle"> **Rive** : le bord de chaque panneau laissé inutilisé.
+- <img src="docs/img/icones/surcote.svg" width="22" height="22" alt="" align="absmiddle"> **Surcote** : une majoration ajoutée à la longueur et à la largeur finies de chaque pièce.
+- <img src="docs/img/icones/guillotine.svg" width="22" height="22" alt="" align="absmiddle"> **Découpe** : *Guillotine* (coupe longueur prioritaire : on coupe dans la longueur du panneau, puis dans sa largeur) ou *Libre* (coupes dans l'ordre qui économise le plus de matière).
+- <img src="docs/img/icones/edition-chants.svg" width="22" height="22" alt="" align="absmiddle"> **Chants déduits** : retranche l'épaisseur des chants posés des dimensions de débit.
 
-<img src="docs/img/icones/massif.svg" width="22" height="22" alt="" align="center"> *Bois massif*
-- <img src="docs/img/icones/largeur.svg" width="22" height="22" alt="" align="center"> **Largeur**, <img src="docs/img/icones/longueur.svg" width="22" height="22" alt="" align="center"> **Longueur** et <img src="docs/img/icones/epaisseur.svg" width="22" height="22" alt="" align="center"> **Épaisseur** : les surcotes de débit. L'épaisseur est arrondie à l'épaisseur commerciale supérieure la plus proche.
-- <img src="docs/img/icones/trash.svg" width="22" height="22" alt="" align="center"> **Perte** : une perte supplémentaire (défauts du bois, nœuds, chutes), ajoutée au volume pour estimer le prix.
+<img src="docs/img/icones/massif.svg" width="22" height="22" alt="" align="absmiddle"> *Bois massif*
+- <img src="docs/img/icones/largeur.svg" width="22" height="22" alt="" align="absmiddle"> **Largeur**, <img src="docs/img/icones/longueur.svg" width="22" height="22" alt="" align="absmiddle"> **Longueur** et <img src="docs/img/icones/epaisseur.svg" width="22" height="22" alt="" align="absmiddle"> **Épaisseur** : les surcotes de débit. L'épaisseur est arrondie à l'épaisseur commerciale supérieure la plus proche.
+- <img src="docs/img/icones/trash.svg" width="22" height="22" alt="" align="absmiddle"> **Perte** : une perte supplémentaire (défauts du bois, nœuds, chutes), ajoutée au volume pour estimer le prix.
 
 **Les matières**
 - Pour chaque matière de panneau, Noko propose un format et un prix. On peut **modifier le nom du matériau, les dimensions du panneau et le prix HT** au m².
-- Le **sens du fil** se choisit pour chaque matière : <img src="docs/img/icones/fil-long.svg" width="22" height="22" alt="" align="center"> fil long, <img src="docs/img/icones/fil-court.svg" width="22" height="22" alt="" align="center"> fil court, ou <img src="docs/img/icones/fil-aucun.svg" width="22" height="22" alt="" align="center"> sans fil (par exemple pour du MDF). Le calepinage en tient compte et dessine les lignes de fil sur les pièces.
+- Le **sens du fil** se choisit pour chaque matière : <img src="docs/img/icones/fil-long.svg" width="22" height="22" alt="" align="absmiddle"> fil long, <img src="docs/img/icones/fil-court.svg" width="22" height="22" alt="" align="absmiddle"> fil court, ou <img src="docs/img/icones/fil-aucun.svg" width="22" height="22" alt="" align="absmiddle"> sans fil (par exemple pour du MDF). Le calepinage en tient compte et dessine les lignes de fil sur les pièces.
 - Le **bois massif** se règle de la même façon : nom de la matière, épaisseur du plot à utiliser et prix HT au m³.
 - Dès qu'un chant est posé, un bloc **Chants** apparaît : on y modifie aussi le nom, l'épaisseur et le prix au mètre linéaire.
 
@@ -92,7 +90,7 @@ Un clic sur **Exporter**, puis **PDF** : le document est généré sans passer p
 - **Fiche de débit** complète : repère, désignation, quantité, matière, dimensions brutes et dimensions de coupe, sens du fil, chants.
 - **Synthèse** : matières à approvisionner, panneaux à acheter, taux d'utilisation, estimation HT.
 - **Un plan de coupe par panneau**, pièces numérotées et dimensionnées.
-- **Sur demande**, Noko exporte aussi des **feuilles de découpe pour des prestataires** comme **Dispano** et **Jean Hue & Socoda** (<img src="docs/img/icones/xls.svg" width="20" height="20" alt="" align="center"> fiches Excel, déjà disponibles en version bêta dans le bouton Exporter). Un autre prestataire vous intéresse, ou un format à adapter ? [Ouvrez une issue](https://github.com/AtelierTori/noko/issues) pour demander une modification.
+- **Sur demande**, Noko exporte aussi des **feuilles de découpe pour des prestataires** comme **Dispano** et **Jean Hue & Socoda** (<img src="docs/img/icones/xls.svg" width="20" height="20" alt="" align="absmiddle"> fiches Excel, déjà disponibles en version bêta dans le bouton Exporter). Un autre prestataire vous intéresse, ou un format à adapter ? [Ouvrez une issue](https://github.com/AtelierTori/noko/issues) pour demander une modification.
 
 ![Export de la fiche de débit en PDF et aperçu des pages](docs/media/05-export-pdf.gif)
 
@@ -104,7 +102,7 @@ Un exemple de fiche générée est fourni : [`exemple-fiche-de-debit.pdf`](docs/
 
 | | Formats |
 |---|---|
-| **Import** | SolidCraft (`.sc`), FBX, SketchUp (`.skp`), projet Noko |
+| **Import** | [SolidCraft](https://github.com/tangency-labs/solidcraft) (`.sc`), FBX, SketchUp (`.skp`), projet Noko |
 | **Export** | PDF (fiche de débit et calepinage), projet Noko, fiches fournisseurs au format Excel (Dispano, Jean Hue & Socoda, *version bêta*) |
 
 Les fiches fournisseurs sont en bêta : vérifiez-les et ajoutez-y vos références produits avant de les envoyer.
