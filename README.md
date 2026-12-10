@@ -93,8 +93,13 @@ Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, p
 - <img src="docs/img/icones/largeur.svg" width="22" height="22" alt="" align="absmiddle"> **Largeur**, <img src="docs/img/icones/longueur.svg" width="22" height="22" alt="" align="absmiddle"> **Longueur** et <img src="docs/img/icones/epaisseur.svg" width="22" height="22" alt="" align="absmiddle"> **Épaisseur** : les surcotes de débit. L'épaisseur est arrondie à l'épaisseur commerciale supérieure la plus proche.
 - <img src="docs/img/icones/trash.svg" width="22" height="22" alt="" align="absmiddle"> **Perte** : une perte supplémentaire (défauts du bois, nœuds, chutes), ajoutée au volume pour estimer le prix.
 
+<img src="docs/img/icones/matieres.svg" width="22" height="22" alt="" align="absmiddle"> *Prix : HT / TTC et coefficient*
+- **Prix HT / TTC** : l'interrupteur à côté de « Prix » (Informations générales) choisit si les prix saisis et affichés sont **hors taxe** ou **TTC** (+ 20 % de TVA). Les prix sont toujours mémorisés hors taxe : basculer ne change rien au calcul, seulement l'affichage et les montants des tableaux, de la synthèse et du PDF.
+- **Coef** : le **coefficient multiplicateur** de votre marge sur la matière. *Prix de vente HT = prix d'achat HT × coef* (1 par défaut, donc aucune marge). Avec un coef de 1,30, 100 € de matière achetée deviennent 130 € HT, puis 156 € TTC si la TVA est activée. Il s'applique aux montants de la synthèse et du PDF, **pas** aux prix d'achat que vous saisissez. La synthèse affiche alors « revente » au lieu de « total », et la colonne Coût indique le coef actif.
+
 **Les matières**
 - Pour chaque matière de panneau, Noko propose un format et un prix. On peut **modifier le nom du matériau, les dimensions du panneau et le prix HT** au m².
+- Les panneaux **plaqués** (« CP plaqué chêne », « aggloméré replaqué »…) reçoivent un fil long par défaut. Le choix fait sur une matière s'applique à toutes ses pièces.
 - Le **sens du fil** se choisit pour chaque matière : <img src="docs/img/icones/fil-long.svg" width="22" height="22" alt="" align="absmiddle"> fil long, <img src="docs/img/icones/fil-court.svg" width="22" height="22" alt="" align="absmiddle"> fil court, ou <img src="docs/img/icones/fil-aucun.svg" width="22" height="22" alt="" align="absmiddle"> sans fil (par exemple pour du MDF). Le calepinage en tient compte et dessine les lignes de fil sur les pièces.
 - Le **bois massif** se règle de la même façon : nom de la matière, épaisseur du plot à utiliser et prix HT au m³.
 - Dès qu'un chant est posé, un bloc **Chants** apparaît : on y modifie aussi le nom, l'épaisseur et le prix au mètre linéaire.
@@ -103,15 +108,23 @@ Un panneau cintré (du contreplaqué cintré, par exemple) se débite à plat, p
 
 Un clic sur **Exporter**, puis **PDF** : le document est généré sans passer par un serveur.
 
-- Page de garde avec la vue 3D du projet.
+- Page de garde avec la vue 3D du projet, en haute définition, avec les fils du bois.
 - **Fiche de débit** complète : repère, désignation, quantité, matière, dimensions brutes et dimensions de coupe, sens du fil, chants.
-- **Synthèse** : matières à approvisionner, panneaux à acheter, taux d'utilisation, estimation HT.
+- **Synthèse** : matières à approvisionner, panneaux à acheter, **achat HT ou TTC**, **total** (ou **revente** si un coef est réglé).
+- **Vues des chants** (si des chants sont posés) : deux vues du meuble, 3/4 droite vu du dessus et 3/4 arrière vu du dessous, pièces en gris et chants en couleur, avec leur légende.
 - **Un plan de coupe par panneau**, pièces numérotées et dimensionnées.
 - **Sur demande**, Noko exporte aussi des **feuilles de découpe pour des prestataires** comme **Dispano** et **Jean Hue & Socoda** (<img src="docs/img/icones/xls.svg" width="20" height="20" alt="" align="absmiddle"> fiches Excel, déjà disponibles en version bêta dans le bouton Exporter). Un autre prestataire vous intéresse, ou un format à adapter ? [Ouvrez une issue](https://github.com/AtelierTori/noko/issues) pour demander une modification.
 
 ![Export de la fiche de débit en PDF et aperçu des pages](docs/media/05-export-pdf.gif)
 
 Un exemple de fiche générée est fourni : [`exemple-fiche-de-debit.pdf`](docs/media/exemple-fiche-de-debit.pdf).
+
+---
+
+### 7. Petits plus
+
+- **Annuler / rétablir** : `Ctrl + Z` et `Ctrl + Y` (ou `Ctrl + Maj + Z`) reviennent sur les 50 dernières modifications de réglages (chants, fil, prix, paramètres…). Le modèle 3D n'est pas concerné.
+- **Chants avant / arrière** : alignés entre la vue 3D et la fiche de débit.
 
 ---
 

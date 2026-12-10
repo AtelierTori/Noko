@@ -31,9 +31,10 @@ Si tu l'utilises ou le réutilises, merci de **citer Atelier Tori comme auteur**
 9. [Fenêtre : Calepinage](#fenêtre--calepinage)
 10. [Exports : PDF et prestataires](#exports--pdf-et-prestataires)
 11. [Enregistrer et rouvrir un projet (.noko)](#enregistrer-et-rouvrir-un-projet-noko)
-12. [Sur téléphone](#sur-téléphone)
-13. [Questions fréquentes](#questions-fréquentes)
-14. [Contribuer à la documentation](#contribuer-à-la-documentation)
+12. [Annuler et rétablir](#annuler-et-rétablir)
+13. [Sur téléphone](#sur-téléphone)
+14. [Questions fréquentes](#questions-fréquentes)
+15. [Contribuer à la documentation](#contribuer-à-la-documentation)
 
 ---
 
@@ -102,6 +103,8 @@ Réglages généraux du projet.
 - **Projet** : nom du projet (il sert aussi de nom aux fichiers exportés).
 - **Client** : affiché sur la page de garde du PDF.
 - **Date** : date du document.
+- **Prix HT / TTC** : interrupteur à côté de « Prix ». Les prix saisis et affichés (stock, chants, matériauthèque) sont soit **hors taxe**, soit **TTC** (+ 20 % de TVA). Noko mémorise toujours le prix hors taxe : basculer ne change que l'affichage et les montants des tableaux, de la synthèse et du PDF.
+- **Coef** : coefficient multiplicateur de ta marge sur la matière. **Prix de vente HT = prix d'achat HT × coef** ; la TVA s'ajoute ensuite si TTC est actif. Par défaut 1 (pas de marge). Exemple : coef 1,30, matière achetée 100 € HT → 130 € HT → 156 € TTC. Le coef s'applique aux montants de la synthèse et du PDF, **pas** aux prix d'achat saisis dans les matières.
 
 **Panneaux**
 - **Ép. lame** : épaisseur du trait de scie, retirée entre deux pièces dans le calepinage.
@@ -131,7 +134,7 @@ Visualisation du projet, qui reprend les pièces et leurs couleurs.
 
 Les fenêtres *Synthèse*, *Matières en stock* et *Fiche de débit* se replient avec la petite flèche en haut à droite.
 
-Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **matières**, puis, une fois le calepinage calculé, le nombre de **panneaux à acheter**, le **taux de matière utilisée** et, si tu as saisi des prix, le **total HT estimatif**.
+Chiffres clés du projet : nombre de **pièces**, de **sous-ensembles** et de **matières**, puis, une fois le calepinage calculé, le nombre de **panneaux à acheter**, le **taux de matière utilisée** et, si tu as saisi des prix, trois encadrés : **panneaux à acheter**, **achat HT** (ou TTC) et **total HT** (ou TTC). Si un **coef** est réglé dans les Paramètres, le dernier encadré devient **revente** et indique le coef ; la colonne *Coût* du tableau l'indique aussi.
 
 **Estimation HT.** Pour les **panneaux**, Noko compte chaque feuille entière achetée, moins les **chutes réutilisables** (au moins 500 mm sur chaque côté) : la rive, les traits de scie et les petites chutes, que tu ne pourras pas revendre sur un autre projet, sont donc facturés au projet. Pour le **massif**, le volume est majoré de la **perte** réglée dans les Paramètres. Le tableau indique, par matière et épaisseur, la quantité comptée et le coût.
 
@@ -142,6 +145,7 @@ Liste des panneaux et du massif **tirés du projet** : une ligne par matière, �
 - **Renommer une matière** : modifie directement son nom dans la ligne. Toutes les pièces concernées prennent le nouveau nom dans la fiche de débit, et les pièces se regroupent si besoin.
 - **Genre** : clique sur l'icône de la ligne (panneau <img src="img/icones/panneau.svg" width="18" height="18" alt="" align="center"> ou massif <img src="img/icones/massif.svg" width="18" height="18" alt="" align="center">) pour changer de genre d'une matière, par exemple pour un nom que Noko n'a pas su classer.
 - **Panneaux** : **longueur** et **largeur** (le format acheté), **quantité** (vide = stock illimité), **sens du fil** et **prix HT** au m². L'**épaisseur n'est pas modifiable** : elle vient des pièces. Le prix se règle **par matière et par épaisseur**. Un panneau dont toutes les pièces sont masquées (œil) disparaît de cette liste, et le total HT est recalculé.
+- **Panneaux plaqués** : une matière dont le nom contient « plaqué » ou « replaqué » (ou contreplaqué, placage…) reçoit un **fil long** par défaut. Quand tu règles le sens du fil d'une matière, toutes ses pièces le suivent.
 - **Sens du fil du panneau** : <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *aucun*, <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *long* ou <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *court*. Clique à nouveau sur l'option active pour revenir à « aucun ».
 - Plusieurs formats peuvent exister pour une même matière : Noko les utilise au mieux. Les formats saisis sont mémorisés dans ton navigateur.
 - **Massif** : il n'intervient pas dans le calepinage ; l'épaisseur du plot est l'épaisseur commerciale supérieure à l'épaisseur finie (voir les surcotes dans les Paramètres), non modifiable, et le prix se règle au m³, **par essence et par épaisseur de plot** (le frêne 27 mm et le frêne 80 mm ont chacun leur prix). Une essence dont toutes les pièces sont masquées disparaît de la liste.
@@ -201,7 +205,7 @@ Fenêtre **Exporter** : tes coordonnées sont enregistrées uniquement dans ton 
 
 
 - **Exporter le projet Noko** : voir la section suivante.
-- **Exporter en PDF** : un dossier complet — page de garde (projet, client, date), fiche de débit, calepinage panneau par panneau, synthèse. La page de synthèse du PDF reprend celle de l'écran : chiffres clés, panneaux à acheter et tableau d'estimation HT (panneaux en m², massif en m³ avec la perte). Dans la fiche de débit, chaque pièce avec chants affiche la pastille numérotée de son type de chant, et le tableau « Matières à approvisionner » liste aussi les chants utilisés dans le projet (type, coloris, épaisseur).
+- **Exporter en PDF** : un dossier complet — page de garde (projet, client, date, vue 3D haute définition avec les fils du bois), fiche de débit, calepinage panneau par panneau, synthèse. Si des chants sont posés, une page **Vues des chants** montre le meuble en 3/4 droite vu du dessus et en 3/4 arrière vu du dessous (pièces en gris, chants en couleur, légende). La page de synthèse du PDF reprend celle de l'écran : chiffres clés, panneaux à acheter, achat, total ou revente, et tableau d'estimation (panneaux en m², massif en m³ avec la perte). Dans la fiche de débit, chaque pièce avec chants affiche la pastille numérotée de son type de chant, et le tableau « Matières à approvisionner » liste aussi les chants utilisés dans le projet (type, coloris, épaisseur).
 - **Exporter prestataire** : une fiche Excel (.xlsx) au format attendu par le prestataire de découpe. Prestataires disponibles : **Dispano** et **Jean Hue & Socoda**. Les chants et les observations sont repris dans le fichier. Une seule désignation par ligne (celle de la première pièce d'un groupe de pièces identiques). La **référence du panneau** reste à compléter par tes soins, ainsi que celle du **chant** chez Dispano (les côtés plaqués sont marqués d'une croix). Chez **Jean Hue & Socoda**, la **lettre du chant** (F, G, N, B, E, T) est déduite du type et de l'épaisseur du chant choisi, et le coloris est repris ; Noko signale les correspondances approchées ou manquantes.
 
 Le nom des fichiers reprend le nom du projet.
@@ -211,6 +215,10 @@ Le nom des fichiers reprend le nom du projet.
 **Exporter le projet Noko** télécharge un fichier `nom-du-projet.noko`. Il contient tout : les pièces et leurs réglages (chants, sens du fil, lignes masquées), les panneaux en stock, les paramètres, la 3D et la position de la vue. Pour reprendre ton travail, glisse simplement ce fichier dans Noko.
 
 Les anciens fichiers `.tori` restent lisibles.
+
+## Annuler et rétablir
+
+`Ctrl + Z` annule et `Ctrl + Y` (ou `Ctrl + Maj + Z`) rétablit, hors des champs de texte. Les **50** dernières modifications de réglages sont conservées (chants, sens du fil, prix, paramètres, noms…). Le modèle 3D et la position de la vue ne sont pas concernés. L'historique repart de zéro quand tu ouvres un autre fichier.
 
 ## Sur téléphone
 

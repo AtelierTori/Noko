@@ -34,9 +34,10 @@ If you use or reuse it, please **credit Atelier Tori as the author** (name and l
 9. [Window: Nesting](#window-nesting)
 10. [Exports: project, PDF and suppliers](#exports-project-pdf-and-suppliers)
 11. [Saving and reopening a project (.noko)](#saving-and-reopening-a-project-noko)
-12. [On a phone](#on-a-phone)
-13. [FAQ](#faq)
-14. [Contributing to the documentation](#contributing-to-the-documentation)
+12. [Undo and redo](#undo-and-redo)
+13. [On a phone](#on-a-phone)
+14. [FAQ](#faq)
+15. [Contributing to the documentation](#contributing-to-the-documentation)
 
 ---
 
@@ -108,6 +109,8 @@ General settings of the project.
 - **Project**: project name (it is also used to name exported files).
 - **Client**: shown on the PDF cover page.
 - **Date**: date of the document.
+- **Price excl. / incl. tax**: switch next to “Price”. The prices you enter and see (stock, edges, materials library) are either **excluding tax** or **including tax** (+20% VAT). Noko always stores the price excluding tax: switching only changes the display and the amounts in the tables, the summary and the PDF.
+- **Coef**: multiplier coefficient for your margin on materials. **Selling price excl. tax = purchase price excl. tax × coef**; VAT is added afterwards if incl. tax is on. Default 1 (no margin). Example: coef 1.30, material bought at €100 excl. tax → €130 excl. tax → €156 incl. tax. The coef applies to the amounts in the summary and the PDF, **not** to the purchase prices entered in the materials.
 - **Units**: metric (mm) or imperial (in) selector. *The interface is ready; conversion is coming soon.*
 
 **Panels**
@@ -139,7 +142,7 @@ Visualization of the project, using the parts and their colors.
 
 The *Summary*, *Stock materials* and *Cutting list* windows collapse with the small arrow at their top right.
 
-Key figures of the project: number of **parts**, **subassemblies** and **materials**, then, once the nesting is calculated, the number of **panels to buy**, the **share of material used** and, if you entered prices, the **estimated total excl. tax**.
+Key figures of the project: number of **parts**, **subassemblies** and **materials**, then, once the nesting is calculated, the number of **panels to buy**, the **share of material used** and, if you entered prices, three boxes: **panels to buy**, **purchase excl. tax** (or incl. tax) and **total excl. tax** (or incl. tax). If a **coef** is set in the Settings, the last box becomes **resale** and shows the coef; the *Cost* column of the table shows it too.
 
 **Estimate excl. tax.** For **panels**, Noko counts each whole sheet bought minus the **reusable offcuts** (at least 500 mm on each side): the trimmed edge, saw kerfs and small offcuts, which you cannot reuse on another project, are therefore charged to the project. For **solid wood**, the volume is increased by the **loss** set in the Settings. The table shows, per material and thickness, the quantity counted and the cost.
 
@@ -150,6 +153,7 @@ List of the panels and solid wood **taken from the project**: one line per mater
 - **Rename a material**: edit its name directly on the line. All the parts concerned take the new name in the cutting list, and parts regroup if needed.
 - **Type**: click the icon of the line (panel <img src="img/icones/panneau.svg" width="18" height="18" alt="" align="center"> or solid wood <img src="img/icones/massif.svg" width="18" height="18" alt="" align="center">) to change a material's type, for example for a name Noko could not classify.
 - **Panels**: **length** and **width** (the purchased format), **quantity** (empty = unlimited stock), **grain direction** and **price excl. tax** per m². The **thickness cannot be edited**: it comes from the parts. The price is set **per material and thickness**. A panel whose parts are all hidden (eye) disappears from this list, and the total excl. tax is recalculated.
+- **Veneered panels**: a material whose name contains “veneered” (or plywood, veneer…) gets **long grain** by default. When you set the grain direction of a material, all its parts follow it.
 - **Panel grain direction**: <img src="img/icones/fil-aucun.svg" width="18" height="18" alt="" align="center"> *none*, <img src="img/icones/fil-long.svg" width="18" height="18" alt="" align="center"> *long* or <img src="img/icones/fil-court.svg" width="18" height="18" alt="" align="center"> *short*. Click the active option again to go back to "none".
 - Several formats can exist for the same material: Noko uses them as efficiently as possible. The formats you enter are remembered in your browser.
 - **Solid wood**: it is not part of the nesting; the plank thickness is the commercial thickness above the finished thickness (see the oversizes in Settings), not editable, and the price is set per m³, **per species and plank thickness** (27 mm ash and 80 mm ash each have their own price). A species whose parts are all hidden disappears from the list.
@@ -207,7 +211,7 @@ Cuts are always **guillotine** cuts (edge to edge). Noko first tries the classic
 
 
 - **Export Noko project**: see the next section.
-- **Export as PDF**: a complete document — cover page (project, client, date), cutting list, nesting panel by panel, summary. The PDF summary page mirrors the on-screen one: key figures, panels to buy and the estimate table excl. tax (panels in m², solid wood in m³ including the loss). In the cutting list, each part with edging shows the numbered badge of its edge type, and the “Materials to source” table also lists the edges used in the project (type, colour, thickness). The PDF follows the language selected in the tool.
+- **Export as PDF**: a complete document — cover page (project, client, date, high-definition 3D view with the wood grain), cutting list, nesting panel by panel, summary. If edge banding is placed, an **Edge views** page shows the piece from the right 3/4 above and the rear 3/4 below (parts in grey, edges in colour, with a legend). The PDF summary page mirrors the on-screen one: key figures, panels to buy, purchase, total or resale, and the estimate table (panels in m², solid wood in m³ including the loss). In the cutting list, each part with edging shows the numbered badge of its edge type, and the “Materials to source” table also lists the edges used in the project (type, colour, thickness). The PDF follows the language selected in the tool.
 - **Export for supplier**: an Excel (.xlsx) sheet in the format expected by the cutting supplier. Available suppliers: **Dispano** and **Jean Hue & Socoda**. Edges and notes are carried over to the file. One designation per line (that of the first part in a group of identical parts). The **panel reference** is left for you to fill in, and so is the **edge reference** for Dispano (banded sides are marked with a cross). For **Jean Hue & Socoda**, the **edge letter** (F, G, N, B, E, T) is deduced from the chosen edge type and thickness, and the colour is carried over; Noko flags approximate or missing matches. These sheets are currently in French.
 
 File names reuse the project name.
@@ -217,6 +221,10 @@ File names reuse the project name.
 **Export Noko project** downloads a `project-name.noko` file. It contains everything: parts and their settings (edges, grain direction, hidden lines), stock panels, settings, the 3D model and the position of the view. To resume your work, simply drop this file into Noko.
 
 Older `.tori` files can still be opened.
+
+## Undo and redo
+
+`Ctrl + Z` undoes and `Ctrl + Y` (or `Ctrl + Shift + Z`) redoes, outside text fields. The last **50** setting changes are kept (edges, grain direction, prices, parameters, names…). The 3D model and the view position are not affected. The history starts over when you open another file.
 
 ## On a phone
 

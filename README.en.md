@@ -94,8 +94,13 @@ A bent panel (bent plywood, for example) is cut flat, then bent: it is its **unf
 - <img src="docs/img/icones/largeur.svg" width="22" height="22" alt="" align="absmiddle"> **Width**, <img src="docs/img/icones/longueur.svg" width="22" height="22" alt="" align="absmiddle"> **Length** and <img src="docs/img/icones/epaisseur.svg" width="22" height="22" alt="" align="absmiddle"> **Thickness**: the cutting allowances. The thickness is rounded up to the next commercial thickness.
 - <img src="docs/img/icones/trash.svg" width="22" height="22" alt="" align="absmiddle"> **Loss**: an extra loss (wood defects, knots, offcuts), added to the volume to estimate the price.
 
+<img src="docs/img/icones/matieres.svg" width="22" height="22" alt="" align="absmiddle"> *Price: excl. / incl. tax and coefficient*
+- **Price excl. / incl. tax**: the switch next to “Price” (General information) chooses whether the prices you enter and see are **excluding tax** or **including tax** (+20% VAT). Prices are always stored excluding tax: switching changes nothing in the calculation, only the display and the amounts in the tables, the summary and the PDF.
+- **Coef**: the **multiplier coefficient** for your margin on materials. *Selling price excl. tax = purchase price excl. tax × coef* (1 by default, so no margin). With a coef of 1.30, €100 of purchased material becomes €130 excl. tax, then €156 incl. tax if VAT is on. It applies to the amounts in the summary and the PDF, **not** to the purchase prices you enter. The summary then shows “resale” instead of “total”, and the Cost column shows the active coef.
+
 **Materials**
 - For each panel material, Noko proposes a size and a price. You can **edit the material name, the panel dimensions and the price** per m² excluding tax.
+- **Veneered** panels (“oak veneered plywood”, “veneered chipboard”…) get long grain by default. The choice made on a material applies to all its parts.
 - The **grain direction** is chosen for each material: <img src="docs/img/icones/fil-long.svg" width="22" height="22" alt="" align="absmiddle"> long grain, <img src="docs/img/icones/fil-court.svg" width="22" height="22" alt="" align="absmiddle"> short grain, or <img src="docs/img/icones/fil-aucun.svg" width="22" height="22" alt="" align="absmiddle"> no grain (for MDF, for example). The nesting takes it into account and draws the grain lines on the parts.
 - **Solid wood** is set up the same way: material name, thickness of the stock to use and price per m³ excluding tax.
 - As soon as an edge banding is placed, an **Edge banding** block appears: there you can also edit the name, the thickness and the price per linear meter.
@@ -104,15 +109,21 @@ A bent panel (bent plywood, for example) is cut flat, then bent: it is its **unf
 
 Click **Export**, then **PDF**: the document is generated without going through a server.
 
-- Cover page with the 3D view of the project.
+- Cover page with the high-definition 3D view of the project, with the wood grain.
 - Full **cutting list**: reference, description, quantity, material, raw and cutting dimensions, grain direction, edge banding.
-- **Summary**: materials to supply, panels to buy, usage rate, estimate excluding tax.
+- **Summary**: materials to supply, panels to buy, **purchase excl. / incl. tax**, **total** (or **resale** if a coef is set).
+- **Edge views** (if edge banding is placed): two views of the piece, right 3/4 from above and rear 3/4 from below, parts in grey and edges in colour, with a legend.
 - **One cutting plan per panel**, with numbered and dimensioned parts.
 - **On request**, Noko also exports **cutting sheets for suppliers** such as **Dispano** and **Jean Hue & Socoda** (<img src="docs/img/icones/xls.svg" width="20" height="20" alt="" align="absmiddle"> Excel sheets, already available as a beta in the Export button). Need another supplier, or a format adapted? [Open an issue](https://github.com/AtelierTori/noko/issues) to ask for a change.
 
 ![Exporting the cutting list as a PDF and previewing the pages](docs/media/05-export-pdf-en.gif)
 
 A sample cutting list is provided: [`cutting-list-example.pdf`](docs/media/cutting-list-example.pdf).
+
+### 7. Small extras
+
+- **Undo / redo**: `Ctrl + Z` and `Ctrl + Y` (or `Ctrl + Shift + Z`) step back through the last 50 setting changes (edges, grain, prices, parameters…). The 3D model is not affected.
+- **Front / back edges**: now consistent between the 3D view and the cutting list.
 
 ---
 
