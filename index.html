@@ -1373,7 +1373,7 @@ function importer(r) {
   const sans = (r.fiche ? r.fiche.lignes : []).filter(l => l.kind !== 'chant' && (!(l.mat || '').trim() || norm(l.mat) === 'non defini'));
   if (sans.length) {   // des pièces sans matériau : Noko ne fonctionne pas, on le dit clairement et on n'importe pas
     const noms = [...new Set(sans.map(l => [l.rep, l.nom].filter(Boolean).join(' ') || 'pièce sans nom'))];
-    alerte(`Import impossible : ${noms.length} pièce${noms.length > 1 ? 's' : ''} sans matériau (${noms.slice(0, 6).join(', ')}${noms.length > 6 ? '…' : ''}). Noko ne fonctionne pas sans matériaux : ajoute-en un à chaque pièce dans ton projet 3D, même provisoire (chaque pièce doit correspondre à un type de matière), puis réimporte le fichier. Noko est en version bêta : la saisie libre pourra arriver plus tard, selon les contributions et les retours.${S.fiche ? ' Le projet actuellement ouvert est conservé.' : ''}`);
+    alerte(`Import impossible : ${noms.length} pièce${noms.length > 1 ? 's' : ''} sans matériau (${noms.slice(0, 6).join(', ')}${noms.length > 6 ? '…' : ''}). Noko ne fonctionne pas sans matériaux : ajoute-en un à chaque pièce dans ton projet 3D, même provisoire (chaque pièce doit correspondre à un type de matière), puis réimporte le fichier. Noko est en version bêta : la saisie libre pourra arriver plus tard, selon les contributions et les retours.${r.sansTable ? ' Ce fichier .sc ne contient aucune attribution de matériau (le fichier enregistré n\'en garde pas la trace) : réattribue-les dans SolidCraft puis enregistre-le à nouveau (Ctrl+S) avant de le réimporter.' : ''}${S.fiche ? ' Le projet actuellement ouvert est conservé.' : ''}`);
     return;
   }
   marquerExclus(r.fiche);
@@ -2503,7 +2503,7 @@ async function lireSC(buf, nomFichier) {
   if (numerotes.length) fiche.avert.push('Groupes sans numéro, numérotés automatiquement : ' + numerotes.join(', '));
   if (masques.length) fiche.avert.push('Pièces masquées, non prises en compte : ' + masques.join(', '));
   const projet = (nomFichier || doc.name || '').replace(/\.sc$/i, '');
-  return { projet, fiche, vue, pieces: piecesDepuisFiche(fiche) };
+  return { projet, fiche, vue, pieces: piecesDepuisFiche(fiche), sansTable: !Object.keys(matieres).length };
 }
 
 /* ---------------------------------------------------------- stock automatique */
@@ -3236,7 +3236,7 @@ const EN_RULES = [
   [/^Groupes sans numéro, numérotés automatiquement : (.*)$/, (m, r) => `Groups without a number, numbered automatically: ${r}`],
   [/^Pièces masquées, non prises en compte : (.*)$/, (m, r) => `Hidden parts, not taken into account: ${r}`],
   [/^Aucun panneau défini pour (.+)\.$/, (m, r) => `No panel defined for ${r}.`],
-  [/^Import impossible : (\d+) pièces? sans matériau \((.+)\)\. Noko ne fonctionne pas sans matériaux : ajoute-en un à chaque pièce dans ton projet 3D, même provisoire \(chaque pièce doit correspondre à un type de matière\), puis réimporte le fichier\. Noko est en version bêta : la saisie libre pourra arriver plus tard, selon les contributions et les retours\.( Le projet actuellement ouvert est conservé\.)?$/, (m, n, l, k) => `Import impossible: ${n} part${+n > 1 ? 's' : ''} without a material (${l}). Noko does not work without materials: assign one to every part in your 3D project, even a provisional one (each part must match a material type), then import the file again. Noko is in beta: free entry may come later, depending on contributions and feedback.${k ? ' The project currently open is kept.' : ''}`],
+  [/^Import impossible : (\d+) pièces? sans matériau \((.+)\)\. Noko ne fonctionne pas sans matériaux : ajoute-en un à chaque pièce dans ton projet 3D, même provisoire \(chaque pièce doit correspondre à un type de matière\), puis réimporte le fichier\. Noko est en version bêta : la saisie libre pourra arriver plus tard, selon les contributions et les retours\.( Ce fichier \.sc ne contient aucune attribution de matériau \(le fichier enregistré n'en garde pas la trace\) : réattribue-les dans SolidCraft puis enregistre-le à nouveau \(Ctrl\+S\) avant de le réimporter\.)?( Le projet actuellement ouvert est conservé\.)?$/, (m, n, l, z, k) => `Import impossible: ${n} part${+n > 1 ? 's' : ''} without a material (${l}). Noko does not work without materials: assign one to every part in your 3D project, even a provisional one (each part must match a material type), then import the file again. Noko is in beta: free entry may come later, depending on contributions and feedback.${z ? ' This .sc file contains no material assignment (the saved file keeps no trace of it): assign them again in SolidCraft, then save it again (Ctrl+S) before importing it.' : ''}${k ? ' The project currently open is kept.' : ''}`],
   [/^(.+) mm : bande de plus de (.+) mm \(guide parallèle\) pour (.+) : à couper autrement\.$/, (m, a, b, c) => `${a} mm: strip wider than ${b} mm (rip fence) for ${c}: cut another way.`],
   [/^(.+) : stock épuisé \((.+)\)\.$/, (m, a, b) => `${a}: out of stock (${b}).`],
   [/^(.+) : plus grande que le panneau \((.+)\)\.$/, (m, a, b) => `${a}: larger than the panel (${b}).`],
