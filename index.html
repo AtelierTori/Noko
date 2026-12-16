@@ -1776,7 +1776,8 @@ function depliageCintre(P, idx) {
     let th0 = 0, smax = -1; for (const f of lat) if (f.s > smax) { smax = f.s; th0 = f.th; }
     let courbe = 0; for (const f of lat) if (Math.abs(dev90(f.th, th0)) > 1.5) courbe += f.s;
     const epais = mini > 50;   // un panneau plat dépasse rarement 50 mm de haut : au-delà, un cintrage même faible est très probable → seuils assouplis
-    if (!(ep > 0.3 && ep <= 60 && ep < 0.5 * mini && Lm > (epais ? 1.0003 : 1.002) * corde && courbe > (epais ? 0.01 : 0.05) * cote)) continue;
+    if (!(ep > 0.3 && ep <= 60 && ep < 0.4 * mini && ep <= z1 - z0 &&   // une planche épaisse à angle arrondi (ep « calculée » > hauteur d'extrusion) n'est pas un panneau cintré
+       Lm > (epais ? 1.0003 : 1.002) * corde && courbe > (epais ? 0.01 : 0.05) * cote)) continue;
     if (!meilleur || cap > meilleur.cap) meilleur = { cap, dev: r1(Lm), larg: r1(z1 - z0), ep: r1(ep), corde: r1(corde), A, u, w, ...developpe(bord, pl) };   // arrondi au dixième : le maillage facetté fait perdre ~0,1 mm sur les arcs
   }
   return meilleur;
