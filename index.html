@@ -2495,7 +2495,7 @@ async function lireSC(buf, nomFichier) {
     if (pf) [se, court] = pf;
     else if (groupeDe.has(m.name)) { [se, label] = groupeDe.get(m.name); court = m.name; }
     else { avert.push(`« ${m.name} » n'est dans aucun groupe et n'a pas de préfixe numérique (ex. « 100 Joue ») : classé en 900 - Sans groupe.`); se = SE_DEFAUT; court = m.name.trim(); }
-    brutes.push({ nom: m.name, court, se, label, dims, mat: matieres[m.name] });
+    brutes.push({ nom: m.name, court, se, label, dims, mat: matieres[m.name] || matieres[m.name.replace(/\s*\(\d+\)$/, '')] });   // une copie (« Body1 (2) ») sans matériau enregistré reprend celui de l'original
     vue.push({ nom: m.name, se, P, idx });
   }
   if (!brutes.length) throw new Error('Aucun corps visible dans ce fichier.');
